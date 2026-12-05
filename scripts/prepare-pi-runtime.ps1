@@ -26,6 +26,10 @@ if ($Force -or -not (Test-Path $nodeExe)) {
     $source = Join-Path $unpack "node-v$NodeVersion-win-x64"
     Copy-Item (Join-Path $source "node.exe") $nodeExe -Force
     Copy-Item (Join-Path $source "LICENSE") (Join-Path $nodeDir "LICENSE") -Force
+    foreach ($name in @("npm", "npm.cmd", "npx", "npx.cmd")) {
+        Copy-Item (Join-Path $source $name) (Join-Path $nodeDir $name) -Force
+    }
+    Copy-Item (Join-Path $source "node_modules") (Join-Path $nodeDir "node_modules") -Recurse -Force
     Remove-Item -Recurse -Force $unpack
     Remove-Item -Force $zip
 }
