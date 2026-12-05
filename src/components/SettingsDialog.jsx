@@ -534,7 +534,7 @@ export default function SettingsDialog({ open, onClose, onRestart }) {
               />
             </label>
             <div className="settings-hint">
-              留空时依次查找：<code>PI_CLI</code>、此设置、<code>%APPDATA%\\npm\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\cli.js</code>、<code>pi</code>。
+              安装包会优先使用内置运行时；留空时依次查找：<code>PI_CLI</code>、此设置、内置 <code>pi-runtime</code>、<code>%APPDATA%\\npm\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\cli.js</code>、<code>pi</code>。
               支持 <code>.js</code>（自动用 node 启动）、<code>.cmd</code> 和可执行文件。
             </div>
             <div className="settings-row">
