@@ -1,8 +1,10 @@
 # PI Agent
 
-A Windows-first, Tauri 2 desktop shell for the official [pi coding agent](https://github.com/earendil-works/pi), with a Hermes-Agent-inspired UI.
+A Windows-first, Tauri 2 desktop shell for the official [pi coding agent](https://github.com/earendil-works/pi).
 
-This is an early local prototype: no account, no subscription, no cloud sync. It spawns `pi --mode rpc` as a child process and renders its JSONL events. Because the backend is the official Node CLI, pi's TypeScript extensions, `pi install` packages, `mcp.json` servers, skills, prompts and themes all work.
+**Download:** [PI Agent v0.1.0 — Windows x64 installer](https://github.com/zergfff/pi-agent-desktop/releases/tag/v0.1.0). The release installer bundles Node.js and the pi CLI; no separate Node/pi install is required.
+
+This is an early local prototype with a Hermes-Agent-inspired UI: no account, no subscription, no cloud sync. It spawns `pi --mode rpc` as a child process and renders its JSONL events. Because the backend is the official Node CLI, pi's TypeScript extensions, `pi install` packages, `mcp.json` servers, skills, prompts and themes all work.
 
 ## Features
 
