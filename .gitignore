@@ -5,6 +5,7 @@ src-tauri/gen/
 src-tauri/.rpi/
 src-tauri/resources/pi-runtime/
 src-tauri/resources/tools/
+tools/
 tools/rpi.exe
 tools/rpi.zip
 test-sessions/
