@@ -210,6 +210,22 @@ fn bundled_pi_runtime(app: &AppHandle) -> Option<(String, String)> {
     None
 }
 
+fn configure_pi_command(cmd: &mut Command, launch: &LaunchSpec) {
+    let Some(node_dir) = PathBuf::from(&launch.program).parent().map(|path| path.to_path_buf()) else {
+        return;
+    };
+    if !node_dir.join("npm.cmd").is_file() {
+        return;
+    }
+    let mut paths = vec![node_dir.clone()];
+    if let Some(existing) = std::env::var_os("PATH") {
+        paths.extend(std::env::split_paths(&existing));
+    }
+    if let Ok(joined) = std::env::join_paths(paths) {
+        cmd.env("PATH", joined);
+    }
+}
+
 fn resolve_launch(app: &AppHandle) -> LaunchSpec {
     if let Ok(p) = std::env::var("PI_CLI") {
         if PathBuf::from(&p).exists() {
@@ -975,6 +991,7 @@ fn rpi_start(
         .or_else(|| std::env::current_dir().ok().map(|p| p.to_string_lossy().into_owned()));
 
     let mut cmd = Command::new(&launch.program);
+    configure_pi_command(&mut cmd, &launch);
     cmd.args(&launch.prefix);
     add_builtin_extensions(&mut cmd);
     if let Some(prompt) = browser_system_prompt(&app) {
@@ -3890,6 +3907,7 @@ fn pi_run_once(
 ) -> Result<Value, String> {
     let launch = resolve_launch(&app);
     let mut cmd = Command::new(&launch.program);
+    configure_pi_command(&mut cmd, &launch);
     cmd.args(&launch.prefix);
     cmd.arg("-p").arg(&prompt).arg("--no-session");
     if let Some(m) = model.filter(|m| !m.trim().is_empty()) {
@@ -4000,6 +4018,7 @@ fn list_artifacts(root: String, limit: Option<usize>) -> Result<Vec<Value>, Stri
 fn pi_cli(app: AppHandle, args: Vec<String>) -> Result<Value, String> {
     let launch = resolve_launch(&app);
     let mut cmd = Command::new(&launch.program);
+    configure_pi_command(&mut cmd, &launch);
     cmd.args(&launch.prefix).args(&args);
     #[cfg(windows)]
     {
